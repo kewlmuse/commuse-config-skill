@@ -29,6 +29,15 @@ browse, follow the hosted version; the app supports up to revision 3.
      post titles/authors/IDs with placeholders).
    - ⚠️ If embedded candidates exceed link-visible boards, links alone will
      miss boards — that is a v2 signal.
+   - **pagination evidence**: page links actually observed on the sample
+     board (`?page={n}`, `/board/{n}`, …) with counts/examples, and any
+     embedded `pagination` object. Without this, generators see a
+     `pagination` field but no URL rule, refuse to invent one, and ship a
+     page-1-only config (`fetchURL` returning null past page 1).
+   - **full field-name list** for embedded post data (e.g. every key of a
+     `postsData` post object), not just the sanitized samples — samples are
+     capped, so a comment-count field can be cut off and look absent. Note
+     comment/reply candidates explicitly, or state there is none.
    - In v2 scripts, extract embedded literals with the host helper
      `extractLiteral(html, "menus")` (contract rev 3) — never slice nested
      literals with a non-greedy regex, and don't swallow exceptions into `[]`.
@@ -42,7 +51,12 @@ browse, follow the hosted version; the app supports up to revision 3.
    `generatedBy` with your name/model (e.g. `"ChatGPT (GPT-5)"`).
    Never invent fields, endpoints, or values you did not observe; leave
    missing fields empty/null. Aggregate boards with no author in the page
-   keep a blank author — never fill from adjacent text.
+   keep a blank author — never fill from adjacent text. A pagination rule
+   taken from observed page links is evidence, not invention: implement
+   `fetchURL`/`paginationParam` from it instead of returning null past
+   page 1. On aggregate boards (새글/모아보기/공감글…), building post URLs
+   as `board URL + "/" + id` can 404 — use a per-post URL/board-path field
+   from the sample when one exists.
 5. **Self-validate before returning**:
    `node scripts/validate.mjs <사이트명>.commuse.json`
    It fetches the live site and runs boards/posts extraction. Iterate until
