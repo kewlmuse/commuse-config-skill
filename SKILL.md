@@ -10,10 +10,10 @@ extraction config (`SiteConfig`) so the app can list boards and posts without
 app code changes. Your job: analyze a site and return a config file that
 passes the app's import preview (real board list + tappable sample posts).
 
-Full contract (revision 2):
+Full contract (revision 3):
 https://muse.ai/s/commuse-site-config-contract-xri6xq8xdxv3qxgxl/0TpcGoN7q26i3eypI6zcrvm7BYbzT7y3GJ-XxbpIPh8
 The same contract is in [contract.md](contract.md) in this repo. If you can
-browse, follow the hosted version; the app supports up to revision 2.
+browse, follow the hosted version; the app supports up to revision 3.
 
 ## Workflow
 
@@ -29,6 +29,9 @@ browse, follow the hosted version; the app supports up to revision 2.
      post titles/authors/IDs with placeholders).
    - ⚠️ If embedded candidates exceed link-visible boards, links alone will
      miss boards — that is a v2 signal.
+   - In v2 scripts, extract embedded literals with the host helper
+     `extractLiteral(html, "menus")` (contract rev 3) — never slice nested
+     literals with a non-greedy regex, and don't swallow exceptions into `[]`.
 3. **Choose the mode**:
    - **Mode A (v1 regex)** — static server-rendered HTML, boards and posts
      are anchors, pagination is `?page=N`. Prefer v1 when it can express

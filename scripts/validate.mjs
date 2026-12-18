@@ -56,9 +56,55 @@ function anchors(html, base) {
   return out;
 }
 
+// Host helper prelude (contract rev 3), same as the app injects.
+// A script defining its own extractLiteral overrides it.
+const HELPER_PRELUDE = `function extractLiteral(html, name) {
+  if (typeof html !== "string" || !name) return null;
+  var esc = String(name).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  var re = new RegExp("(?:^|[^A-Za-z0-9_$])\"?" + esc + "\"?\\s*[:=]\\s*", "g");
+  var m;
+  while ((m = re.exec(html)) !== null) {
+    var i = m.index + m[0].length;
+    var open = html[i];
+    if (open !== "[" && open !== "{") continue;
+    var close = open === "[" ? "]" : "}";
+    var depth = 0, inStr = null, escaped = false, end = -1;
+    for (var j = i; j < html.length; j++) {
+      var ch = html[j];
+      if (inStr) {
+        if (escaped) escaped = false;
+        else if (ch === "\\") escaped = true;
+        else if (ch === inStr) inStr = null;
+        continue;
+      }
+      if (ch === '"' || ch === "'" || ch === "\`") { inStr = ch; continue; }
+      if (ch === open) depth++;
+      else if (ch === close) { depth--; if (depth === 0) { end = j; break; } }
+      else if (ch === "[" || ch === "{") depth++;
+      else if (ch === "]" || ch === "}") depth--;
+    }
+    if (end === -1) continue;
+    var lit = html.slice(i, end + 1);
+    try { return JSON.parse(lit); } catch (e) {}
+    // Tolerate JS-literal syntax: unquoted keys, single
+    // quotes, trailing commas, undefined.
+    try {
+      var norm = lit
+        .replace(/([{,]\s*)([A-Za-z_$][A-Za-z0-9_$]*)\s*:/g, '$1"$2":')
+        .replace(/'((?:[^'\\]|\\.)*)'/g, function (_, body) {
+          return '"' + body.replace(/"/g, '\\"') + '"';
+        })
+        .replace(/,\s*([}\]])/g, "$1")
+        .replace(/:\s*undefined\b/g, ":null");
+      return JSON.parse(norm);
+    } catch (e) {}
+  }
+  return null;
+}`;
+
 function runScript(script) {
   const ctx = vm.createContext(Object.create(null));
-  vm.runInContext(script, ctx, { timeout: 500 });
+  vm.runInContext(HELPER_PRELUDE + "\n" + script, ctx, { timeout: 500 });
   return ctx;
 }
 

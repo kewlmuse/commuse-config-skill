@@ -1,7 +1,7 @@
-# Commuse 사이트 설정 계약 (개정판 2)
+# Commuse 사이트 설정 계약 (개정판 3)
 
 호스팅 버전: https://muse.ai/s/commuse-site-config-contract-xri6xq8xdxv3qxgxl/0TpcGoN7q26i3eypI6zcrvm7BYbzT7y3GJ-XxbpIPh8
-앱 지원 상한은 개정판 2입니다. 이 문서는 그 계약의 레포 사본입니다.
+앱 지원 상한은 개정판 3입니다. 이 문서는 그 계약의 레포 사본입니다.
 
 ## 스키마
 
@@ -160,6 +160,17 @@ function fetchURL(url, page, board) {
 }
 ```
 
+호스트 헬퍼(개정판 3): `extractLiteral(html, name)`은 내장 JS/JSON
+리터럴(`name = [...]`, `name: {...}`, `"name": [...]`)을 문자열·이스케이프를
+고려한 괄호 균형 스캔으로 추출해 파싱된 값을 반환하고, 없으면 `null`입니다.
+중첩 리터럴을 비탐욕 정규식으로 자르지 말고 이 헬퍼를 쓰세요. 샘플에서
+확인한 이름만 넘기고, 예외를 삼켜 빈 배열을 반환하지 마세요.
+
+```js
+const menus = extractLiteral(html, "menus") || [];
+const postsData = extractLiteral(html, "postsData");
+```
+
 규칙:
 
 - 반환값은 평범한 JSON 형태 데이터(배열/객체/문자열/숫자/불리언)입니다.
@@ -167,7 +178,7 @@ function fetchURL(url, page, board) {
   필수이고, 나머지는 선택적 텍스트입니다.
 - 반환된 행의 상대 URL은 fetch한 페이지 URL 기준으로 풀고, v1 행과
   같은 네이티브 규칙으로 canonical화합니다.
-- 비동기, 콜백, 호스트 함수 없음. 목록 하나에 fetch가 두 번 필요한
+- 비동기, 콜백 없음. 호스트 함수는 `extractLiteral`뿐입니다. 목록 하나에 fetch가 두 번 필요한
   사이트(예: 메뉴 JSON + 게시판 JSON)는 v2 범위 밖입니다.
   `fetchURL`이 URL 하나를 고르고, 스크립트는 응답 하나를 파싱합니다.
 - 결정적이고 부작용이 없어야 합니다. 같은 입력에 같은 행. 앱이
@@ -175,7 +186,8 @@ function fetchURL(url, page, board) {
 
 ### 샌드박스와 상한
 
-- **호스트 객체 없음.** `JSContext`는 표준 JS 외에 아무것도 노출하지
+- **호스트 객체 없음.** `JSContext`는 표준 JS와 순수 텍스트 변환 헬퍼
+  `extractLiteral` 외에 아무것도 노출하지
   않습니다. 네트워크, 파일 시스템, Keychain, 앱 상태, 앱으로 돌아오는
   `console` 브리지 모두 없습니다. 입력은 문자열, 출력은 데이터입니다.
   닿을 수 있는 것이 없으니 유출할 수도 없습니다.
