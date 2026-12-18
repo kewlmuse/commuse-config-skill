@@ -1,6 +1,6 @@
 # commuse-config-skill
 
-An AI skill for generating [Commuse](https://github.com/kewlbear/commuse)
+An AI skill for generating [Commuse](https://github.com/kewlmuse/commuse)
 site configs (`.commuse.json`): extraction metadata that lets the Commuse
 community reader app list a site's boards and posts without app code changes.
 
