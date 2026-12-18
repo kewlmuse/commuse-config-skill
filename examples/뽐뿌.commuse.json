@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "name": "뽐뿌",
+  "baseURL": "https://www.ppomppu.co.kr/",
+  "menuURL": "https://www.ppomppu.co.kr/",
+  "boardLinkPattern": "/new/bbs_list\\.php\\?id=[a-z0-9_]+",
+  "groupHeadingPattern": null,
+  "postLinkPattern": "/(?:new/(?:bbs_view|view)|zboard/view)\\.php\\?[^\\\"']*?&?no=\\d+",
+  "authorPattern": "baseList-name[^>]*>(?:<[^>]+>)*([^<]+)",
+  "datePattern": "baseList-time[^>]*>([^<]+)",
+  "viewsPattern": "baseList-views[^>]*>([^<]+)",
+  "likesPattern": "baseList-rec[^>]*>([^<]+)",
+  "commentCountPattern": "baseList-c[^>]*>([^<]+)",
+  "paginationParam": "page",
+  "readerHideSelectors": []
+}
