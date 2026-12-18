@@ -58,9 +58,9 @@ function anchors(html, base) {
 
 // Host helper prelude (contract rev 3), same as the app injects.
 // A script defining its own extractLiteral overrides it.
-const HELPER_PRELUDE = `function extractLiteral(html, name) {
+const HELPER_PRELUDE = String.raw`function extractLiteral(html, name) {
   if (typeof html !== "string" || !name) return null;
-  var esc = String(name).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  var esc = String(name).replace(/[.*+?^\${}()|[\]\\]/g, "\\$&");
   var re = new RegExp("(?:^|[^A-Za-z0-9_$])\"?" + esc + "\"?\\s*[:=]\\s*", "g");
   var m;
   while ((m = re.exec(html)) !== null) {
