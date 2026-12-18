@@ -34,6 +34,16 @@ browse, follow the hosted version; the app supports up to revision 3.
      embedded `pagination` object. Without this, generators see a
      `pagination` field but no URL rule, refuse to invent one, and ship a
      page-1-only config (`fetchURL` returning null past page 1).
+   - **API URL shapes**: quoted `/api/...` URLs scanned from raw HTML
+     (not just anchors), numeric segments generalized to `{n}`, query
+     keys only. If an API shape carries a page param and no page-link
+     pattern was observed, prefer it for `fetchURL` page>1 over the
+     `?page=N` fallback, and make `posts()` handle the JSON response.
+   - **distinct slug-like values** for board/category/slug/type/kind/
+     group fields across the whole posts/notices arrays (counts, caps;
+     author/token-like keys excluded) — e.g. `source_board = free×12`.
+     Aggregate-board post URLs may use such a field when its values are
+     board slugs; still prefer a per-post URL field when present.
    - **full field-name list** for embedded post data (e.g. every key of a
      `postsData` post object), not just the sanitized samples — samples are
      capped, so a comment-count field can be cut off and look absent. Note
