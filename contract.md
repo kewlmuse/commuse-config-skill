@@ -1,7 +1,7 @@
-# Commuse 사이트 설정 계약 (개정판 1 + generatedBy)
+# Commuse 사이트 설정 계약 (개정판 2)
 
 호스팅 버전: https://muse.ai/s/commuse-site-config-contract-xri6xq8xdxv3qxgxl/0TpcGoN7q26i3eypI6zcrvm7BYbzT7y3GJ-XxbpIPh8
-앱 지원 상한은 개정판 1입니다. 이 문서는 그 계약의 레포 사본입니다.
+앱 지원 상한은 개정판 2입니다. 이 문서는 그 계약의 레포 사본입니다.
 
 ## 스키마
 

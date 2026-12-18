@@ -20,8 +20,7 @@ preview shows the real board list and sample posts before you apply.
 ## Contents
 
 - [SKILL.md](SKILL.md) — the workflow, in agentskills format
-- [contract.md](contract.md) — the config contract (revision 1 +
-  `generatedBy`); hosted version:
+- [contract.md](contract.md) — the config contract (revision 2); hosted version:
   https://muse.ai/s/commuse-site-config-contract-xri6xq8xdxv3qxgxl/0TpcGoN7q26i3eypI6zcrvm7BYbzT7y3GJ-XxbpIPh8
 - [examples/](examples/) — 뽐뿌 (v1 regex), 다모앙 (v2 script)
 - [scripts/validate.mjs](scripts/validate.mjs) — live validation

@@ -10,10 +10,10 @@ extraction config (`SiteConfig`) so the app can list boards and posts without
 app code changes. Your job: analyze a site and return a config file that
 passes the app's import preview (real board list + tappable sample posts).
 
-Full contract (revision 1 + `generatedBy`):
+Full contract (revision 2):
 https://muse.ai/s/commuse-site-config-contract-xri6xq8xdxv3qxgxl/0TpcGoN7q26i3eypI6zcrvm7BYbzT7y3GJ-XxbpIPh8
 The same contract is in [contract.md](contract.md) in this repo. If you can
-browse, follow the hosted version; the app supports up to revision 1.
+browse, follow the hosted version; the app supports up to revision 2.
 
 ## Workflow
 
